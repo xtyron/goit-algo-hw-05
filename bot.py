@@ -26,19 +26,14 @@ def add_contact(args, contacts):        # функція для додаванн
 @input_error
 def change_contact(args, contacts):     # функция для змінну номера телефону контакту
     name, phone = args                  # функція схожа на add_contact(args, contacts)
-    if name in contacts:                # але в цьому лайні є перевірка, чи є ім*я в списку
-        contacts[name] = phone          # ящко ім*я є, то змінюємо значення номеру в словнику
-        return "Contact changed"        
-    else:
-        return "Contact not found"      # якщо ім*я не знайдено, то видаємо "контакт не знайдено" та не зміннюємо номер телефону
+    contacts[name] = phone          # ящко ім*я є, то змінюємо значення номеру в словнику
+    return "Contact changed"        
     
 @input_error
 def show_phone(args, contacts):         # функція для показу телефону
-    name = args[0]                      # надаємо значення нєйм з аргументу
-    if name in contacts:                # перевіряємо чи є нєйм в словнику
-        return contacts[name]           # якщо ім*я є, то тоді повертаємо телефон
-    else:
-        return "Contact not found"      # якщо ж ні, то повертаємо що контакт не знайдено
+    name = args[0]                      # надаємо значення нєйм з аргументу                
+    return contacts[name]           # якщо ім*я є, то тоді повертаємо телефон
+
 
 @input_error
 def show_all(contacts):                 # функція показу всіх контактів
