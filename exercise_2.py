@@ -3,7 +3,7 @@ import re
 
 
 def generator_numbers(text: str):                               # функція генератору
-    pattern = r'(?<= )(?\d+(?:\.\d+)?)(?= )'                # паттерн пошуку числа  (не зрозумів де на курсі повинен був навчитися регулярним виразам, тож працював з ГПТ)
+    pattern = r"\s\d+\.\d+\s|\s\d+\s"                           # паттерн пошуку числа пробіл число крапка числа пробіл або пробіл число пробіл
     for match in re.findall(pattern, text):
         yield float(match)                                       # якщо перевірка успішна, то кидаємо це число в форматі флоут щоб уникнути можливих помилок
 
@@ -13,6 +13,6 @@ def sum_profit(text: str, func: Callable):                          # функц
         total += number                                             # додаємо це значення до результату
     return total                                                    # повертаємо результат
 
-text =  " 5.5  12  12  12 12 вавава вава 2 ив2"
+text =  " 5.5 12f 123 пп12"
 
 print(sum_profit(text, generator_numbers))
